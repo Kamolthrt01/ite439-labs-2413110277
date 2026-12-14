@@ -1,6 +1,6 @@
 // ============================================================
 // L02 · Lab ส่วนที่ 1 — OOP ใน Dart (L02/week02_oop.dart)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: กมลทรศน์ ประดิษฐ์พฤกษ์  รหัสนักศึกษา: 2413110277
 // ============================================================
 //
 // รันใน terminal ของ VS Code (โฟลเดอร์นอกสุดของ repo):
@@ -64,8 +64,18 @@ void main() {
 // ------------------------------------------------------------
 class Product {
   // TODO ข้อ 1: ประกาศ field ทั้ง 4 ตัว (ใช้ final)
+  final String id;
+  final String name;
+  final double price;
+  final int stock;
 
   // TODO ข้อ 1: เขียน constructor แบบ named parameter
+   Product({
+    required this.id,
+    required this.name,
+    required this.price,
+    this.stock = 0,
+  });
 
   // ------------------------------------------------------------
   // ข้อ 2 — getter 1 ตัว + method 1 ตัว
@@ -82,10 +92,15 @@ class Product {
   // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 2 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
   // ------------------------------------------------------------
   // TODO ข้อ 2: เขียน getter isInStock
+    bool get isInStock => stock > 0;
 
   // TODO ข้อ 2: เขียน method shippingLabel()
+   String shippingLabel(){
+    return price >= 1000 ? 'ส่งฟรี' : 'ค่าส่ง 50 บาท';
+  }
 
   // TODO ข้อ 1: override toString()
+  String toString() => 'Product($id) $name ${price.toStringAsFixed(2)} บาท';
 }
 
 // ------------------------------------------------------------
@@ -106,4 +121,16 @@ class Product {
 // ------------------------------------------------------------
 // class Book extends Product {
 //   // TODO ข้อ 3
+class Book extends Product{
+  final String author;
+  Book({
+    required super.id,
+    required super.name,
+    required super.price,
+    super.stock,
+    required this.author,
+  });
+  @override
+  String shippingLabel() => 'ส่งฟรีทุกกรณี(หนังสือ)';
+}
 // }

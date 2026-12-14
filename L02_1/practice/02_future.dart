@@ -1,0 +1,33 @@
+Future<List<String>> fetchNames() async{
+  await Future.delayed(const Duration(seconds: 2));
+  return ['Mouse','Laptop','Keyboard'];
+
+}
+
+Future<String> safeFetch({required bool shouldFail}) async {
+ try { 
+ if (shouldFail) {
+ throw Exception('เครือข่ายขัดข ้อง'); 
+ }
+ final items = await fetchNames();
+ return 'โหลดสำเร็จ: ${items.length} รายการ';
+ } catch (e) {
+ return 'โหลดไม่สำเร็จ: $e';
+ }
+}
+
+
+
+
+
+
+
+
+void main() async{
+  print('Loanding...');
+  final names = await fetchNames();
+  print(names);
+  print('Loaded...');
+
+  print(object);
+}
