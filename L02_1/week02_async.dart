@@ -66,6 +66,6 @@ Future<String> safeFetch({required bool shouldFail}) async {
     final items = await fetchProductNames();
     return 'โหลดสำเร็จ: ${items.length} รายการ';
   }catch(e){
-    return 'โหลดไม่สำเร็จ: $e' ;
+    return 'โหลดไม่สำเร็จ:  $e' ;
   }
 }
